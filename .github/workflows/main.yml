@@ -13,7 +13,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: tonybanters/oxwm
-          ref: main   # Pin a specific tag/commit here for reproducible builds
+          ref: master   # Pin a specific tag/commit here for reproducible builds
 
       - name: Install dependencies
         run: |
