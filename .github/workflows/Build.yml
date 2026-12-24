@@ -28,7 +28,6 @@ jobs:
       - name: Build oxwm (Zig Baseline x86-64, No Gestures)
         run: |
           zig build \
-            -Dtarget=x86_64-linux-gnu \
             -Dcpu=baseline \
             -Doptimize=ReleaseSmall \
             -Dno_gestures=true
