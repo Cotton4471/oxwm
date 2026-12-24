@@ -1,0 +1,48 @@
+name: Build oxwm (Arch Baseline)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:base-devel
+
+    steps:
+      - name: Install build dependencies
+        run: |
+          pacman -Syu --noconfirm --needed \
+            git \
+            zig \
+            pkgconf \
+            libx11 \
+            libxft \
+            freetype2 \
+            fontconfig \
+            libxinerama
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build oxwm (Zig Baseline x86-64, No Gestures)
+        run: |
+          zig build \
+            -Dtarget=x86_64-linux-gnu \
+            -Dcpu=baseline \
+            -Doptimize=ReleaseSmall \
+            -Dno_gestures=true
+
+      - name: Stage build artifacts
+        run: |
+          mkdir -p dist
+          cp zig-out/bin/oxwm dist/
+          cp -f resources/oxwm.desktop dist/ 2>/dev/null || true
+          cp -f resources/oxwm.1 dist/ 2>/dev/null || true
+          cp -f templates/oxwm.lua dist/ 2>/dev/null || true
+
+      - name: Upload built binary and assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: oxwm-arch-baseline
+          path: dist/
